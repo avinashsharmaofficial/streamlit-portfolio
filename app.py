@@ -5,7 +5,7 @@ st.set_page_config(page_title="Avinash Sharma — Portfolio", page_icon="📊", 
 
 CSS = """
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=DM+Serif+Display&family=Inter:wght@400;600&family=JetBrains+Mono&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Gochi+Hand&family=Caveat:wght@600;700&family=DM+Serif+Display&family=Inter:wght@400;600&family=JetBrains+Mono&display=swap');
 :root{--red:#D84B37;--cream:#FBF3E4;--ink:#241F1C}
 header,footer,#MainMenu,[data-testid="stToolbar"],[data-testid="stDecoration"]{display:none!important}
 .stApp{background:#1A1A1A;color:var(--cream);font-family:Inter,sans-serif}
@@ -49,6 +49,31 @@ header,footer,#MainMenu,[data-testid="stToolbar"],[data-testid="stDecoration"]{d
 #fx{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:999999}
 @media(max-width:1200px){.doodle{display:none}}
 @media(max-width:700px){.two,.half{grid-template-columns:1fr}.headline{font-size:2.2rem}}
+*{box-sizing:border-box}html{background:#1A1A1A;color-scheme:dark}body{margin:0;position:relative;line-height:1.6;overflow-x:hidden}
+.block-container{margin:0 auto}
+.book{background:var(--red);border-radius:32px;padding:11px 14px;margin-bottom:2.8rem}
+.book .card{margin:0;border:0;box-shadow:none;background-color:#F1E3D0}
+.book .page1{border-radius:22px 22px 4px 4px;box-shadow:inset 0 -22px 20px -16px #0005;align-items:center;min-height:430px}
+.book .page2{border-radius:4px 4px 22px 22px}
+.ribbon{height:11px;margin:-5px -42px;background:var(--red);position:relative;rotate:-.5deg;border-radius:6px}
+.name{color:var(--red);font:3rem 'Gochi Hand',cursive}
+.role{font:1.6rem 'Instrument Serif',serif;color:var(--red)}
+.headline{font:3.6rem/1.05 'Instrument Serif',serif}
+#word{font-family:'Gochi Hand',cursive;font-style:normal;border:0}
+.art{width:100%}
+.four{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-bottom:2.8rem;color:var(--ink)}
+.board{position:relative;border:2px solid var(--cream);box-shadow:-12px 16px 0 var(--red),0 30px 50px #0009;rotate:-.3deg}
+.board:before,.board:after{content:"";position:absolute;background:repeating-linear-gradient(90deg,#fff7 0 1px,transparent 1px 16px);left:24px;right:24px;top:7px;height:8px}
+.board:after{top:auto;bottom:7px}
+.poster{width:250px}.donut{height:80px;width:80px;margin:0 auto .5rem;border-radius:50%;background:conic-gradient(var(--red) 0 62%,#9BB9D4 0 85%,#E3D2BA 0);mask:radial-gradient(transparent 38%,#000 40%);animation:spin 9s linear infinite}
+.rows{height:80px;margin-bottom:.5rem;background:repeating-linear-gradient(#EFE4D0 0 12px,#fff 12px 20px)}
+@keyframes spin{to{rotate:360deg}}
+.caption{text-align:right;font:1.3rem 'Gochi Hand',cursive;margin-top:1.4rem}
+.polaroid{width:170px;margin:-1rem auto 2.8rem;background:var(--cream);color:var(--red);padding:12px;text-align:center;font:1.8rem 'Gochi Hand',cursive;rotate:3deg;outline:2px dashed var(--red);outline-offset:6px}
+.polaroid div{background:var(--red);color:var(--cream);font-size:3.5rem;padding:1.2rem 0}
+.frame{border:5px solid var(--red);border-radius:22px 9px 26px 12px;rotate:.8deg;padding:1.4rem;text-align:center;align-self:center;overflow-wrap:anywhere}
+.doodle{position:absolute;width:78px}
+@media(max-width:700px){.four{grid-template-columns:1fr 1fr}}
 </style>
 """
 
@@ -82,33 +107,39 @@ cards = "".join(
     f'{"".join(f"<span class=pill>{p}</span>" for p in tags.split("|"))}</div>'
     for t, m, pts, tags in jobs)
 stat_html = "".join(f'<div class="stat"><div class="num">{n}</div>{label}</div>' for n, label in stats)
-posters = "".join(
-    f'<div class="poster drag"><div class="bars">{"".join(f"<i style=height:{h}%></i>" for h in hs)}</div>{name}</div>'
-    for name, hs in [("KPI dashboards", (50, 80, 65, 95, 70)), ("Excel report splitter", (90, 60, 75, 45, 85)),
-                     ("One-click refresh", (40, 55, 70, 85, 100)), ("Reverse logistics", (100, 80, 60, 40, 25))])
+bars = "".join(f"<i style=height:{h}%></i>" for h in (50, 80, 65, 95, 70))
+posters = "".join(f'<div class="poster drag">{art}{name}</div>' for art, name in [
+    (f'<div class="bars">{bars}</div>', "KPI dashboards"), ('<div class="rows"></div>', "Excel report splitter"),
+    ('<div class="donut"></div>', "One-click refresh"), ('<div class="rows"></div>', "EXE build compiler"),
+    ('<div class="donut"></div>', "Stock allocation"), (f'<div class="bars">{bars}</div>', "Reverse logistics")])
 
 PAGE = f"""
 <div class="nav"><a href="#about">About</a><a href="#work">Work</a><a href="#skills">Skills</a><a href="#connect">Connect</a></div>
-<div id="about" class="card grid-bg two">
- <div><div class="tx name">Avinash Sharma</div><b>MIS Executive · Business Reporting &amp; Data Analytics</b>
-  <div class="headline">Data should feel<br><span id="word">actionable</span></div>
-  <div class="meta">📍 Lucknow, India · GMT +5:30 · MBA (Business Analytics &amp; Marketing)</div>
-  <p>Business Analytics post-graduate with over a year of experience in MIS reporting, inventory allocation and supply chain optimization across retail and mobile distribution. Focused on KPI scorecards, ERP/WMS/Excel workflows and Python automation tools built for team-wide adoption.</p></div>
- <div><div class="two half">{stat_html}</div><div class="tx title" style="margin:1rem auto;font-size:1.4rem">IBM Certified Business Analyst (2025)</div>
-  <svg viewBox="0 0 200 120" fill="none" stroke="#D84B37" stroke-width="2.5" stroke-linecap="round"><path d="M35 15h120v75H35zM80 90l-6 18h42l-6-18M50 75V55M70 75V42M90 75V60M110 75V32M48 48l22-18 20 12 40-20M172 108V80h16v28zM175 72q6-8 0-14M10 108h185"/></svg></div>
-</div>
-<div class="card"><div class="tx title">3 things I strongly believe in</div><div class="notes">
- <div class="note drag">Audit accuracy before you automate.</div><div class="note drag">Dashboards should drive decisions.</div><div class="note drag">Build SOPs teams actually adopt.</div></div></div>
+<div class="book"><div id="about" class="card grid-bg two page1">
+ <div><div class="tx name">Avinash Sharma</div><div class="role">MIS Executive · Data Analytics</div>
+  <div class="headline">Data should<br>feel <span id="word">actionable</span></div>
+  <div class="role" style="font-size:1.15rem">Lucknow, India • GMT +5:30</div></div>
+ <div><svg class="art" viewBox="0 0 320 250" fill="none" stroke="#D84B37" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M70 210V36q0-6 6-6h168q6 0 6 6v174M70 54h180M80 42h4M92 42h4M104 42h4M140 42h50M92 138h122M97 138v-30h18v30M128 138V92h18v46M159 138V78h18v60M96 92l34-17 22 6 36-23h-13m13 0v12"/>
+<path d="M196 30q0-19 17-19 11 0 13 11l10 3-10 4q-5 9-22 6M205 30l-3 0M217 19h.1M216 140q14-18 30-2M224 151h.1M237 151h.1M223 159q8 7 15 0M203 232q3-55 27-60 25 4 29 60"/><circle cx="231" cy="150" r="18"/>
+<path fill="#F1E3D0" d="M160 160l42-6 8 52-42 6z"/><path d="M169 173l26-4M171 185l26-4M173 197l18-3"/>
+<path d="M46 232q-38-22-28-70 36 18 28 70q-4-60 30-82 14 48-30 82q28-36 60-24-16 34-60 24M46 232L26 176M104 232v-32h46v32M127 200v13M10 232h300M250 232q4-26 24-12 20-16 34 12M286 222v-42"/><circle cx="286" cy="170" r="10"/><circle cx="286" cy="170" r="2"/></svg></div></div>
+<div class="ribbon"></div>
+<div class="card page2"><div class="tx title">3 things I strongly believe in</div><div class="notes">
+ <div class="note drag">Audit accuracy before you automate.</div><div class="note drag">Dashboards should drive decisions.</div><div class="note drag">Build SOPs teams actually adopt.</div></div></div></div>
+<div class="four">{stat_html}</div>
+<div class="card"><div class="tx title">About me</div>Business Analytics post-graduate with over a year of experience in MIS reporting, inventory allocation and supply chain optimization across retail and mobile distribution. Focused on KPI scorecards, ERP/WMS/Excel workflows and Python automation tools built for team-wide adoption.<br><b>IBM Certified Business Analyst (2025) · MBA (Business Analytics &amp; Marketing)</b></div>
 <div id="work" class="card board"><div class="tx title">Experience &amp; Featured Work</div><div class="two half">{cards}</div></div>
-<div class="card board"><div class="tx title">Drag these around</div><div class="wall">{posters}</div></div>
+<div class="card board"><div class="wall">{posters}</div><div class="caption">Audit first, then automate.</div></div>
+<div class="polaroid drag"><div>AS</div>Avinash</div>
 <div id="skills" class="two half">
  <div class="card"><div class="tx title">Skills &amp; Toolkit</div><b>Tools:</b> Advanced MS Excel (Visualization &amp; Automation), PowerPoint Advanced, Power BI, Python (Pandas, Selenium, CusTkinter, OS), SQL Basics, ERP (Logic, V-Work)<br><b>Automation &amp; AI:</b> Python scripting, Excel automation, Gen AI tools<br><b>Business:</b> MIS Reporting, Analytics, Inventory &amp; SCM, Process Optimization, Stakeholder Communication, UAT, Requirement Gathering<br><b>Documentation:</b> BRD, FRD, SOPs, SWIs</div>
  <div class="card"><div class="tx title">Education &amp; Certs</div><b>MBA — Business Analytics &amp; Marketing</b><br>Shri Ramswaroop Memorial University · 2023–2025 · CGPA 7.5<br><br><b>BBA — HR &amp; Finance</b><br>Dr. Shakuntala Misra National University · 2019–2022 · CGPA 6.5<br><br><b>PCM</b> · Lucknow Model Public Inter College<br><b>Cert:</b> IBM Certified Business Analyst (April 2025)</div>
 </div>
 <div id="connect" class="card two"><div><div class="tx title">What I look for</div>
  <div class="check">Impactful MIS &amp; analytics work</div><div class="check">Workflow &amp; Python automation</div><div class="check">Collaborative, data-driven teams</div>
- <a class="btn" href="mailto:avinashsharma.official3@gmail.com">Let's chat!</a><a class="btn" href="https://www.linkedin.com" target="_blank">LinkedIn</a></div>
- <div class="note" style="width:auto"><div class="num">AS</div>+91 8932081535<br><span style="font-size:1.1rem">avinashsharma.official3@gmail.com</span><br>Lucknow, India</div></div>
+ <a class="btn" href="mailto:avinashsharma.official3@gmail.com" target="_blank">Let's chat!</a><a class="btn" href="https://www.linkedin.com" target="_blank">LinkedIn</a></div>
+ <div class="frame"><div class="num">AS</div>+91 8932081535<br><span style="font-size:1.1rem">avinashsharma.official3@gmail.com</span><br>Lucknow, India</div></div>
 <div style="text-align:center"><div class="meta">✦ Built with Streamlit · Lucknow, Uttar Pradesh, India ✦</div><div class="tx title" style="margin:auto;font-size:2.6rem">Avinash Sharma</div></div>
 """
 
@@ -120,7 +151,7 @@ const make = (tag, cls, html='') => { const e=document.createElement(tag); e.cla
 
 // side stamp borders
 ['left','right'].forEach(side => {
-  const icons=['📊','📈','📦','🐍','🚚','🧾','💡','☕'];
+  const icons=['✿','❖','☻','✦','➤','❀','▣','♨'];
   make('div','stamps',Array.from({length:60},(_,i)=>`<b>${icons[i%8]}</b>`).join('')).style[side]='0';
 });
 // hand-drawn doodles (draggable)
@@ -132,7 +163,7 @@ const make = (tag, cls, html='') => { const e=document.createElement(tag); e.cla
  ['M24 6l5 12 13 1-10 9 3 13-11-7-11 7 3-13-10-9 13-1z',90,82]
 ].forEach(([d,x,y],i) => {
   const e=make('div','doodle drag',`<svg viewBox="0 0 48 48" fill="none" stroke="#FBF3E4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`);
-  e.style.left=x+'vw'; e.style.top=y+'vh'; e.style.animationDelay=-i+'s';
+  e.style.left=(i%2?85:7)+'vw'; e.style.top=(190+Math.floor(i/2)*650+(i%2)*100)+'px'; e.style.animationDelay=-i+'s';
 });
 
 // drag, clicks, spidey-sense
@@ -175,7 +206,7 @@ const cv=make('canvas',''); cv.id='fx'; const g=cv.getContext('2d');
 let W, H; const resize=() => { const r=Math.min(devicePixelRatio,1.5); W=innerWidth; H=innerHeight; cv.width=W*r; cv.height=H*r; g.setTransform(r,0,0,r,0,0); };
 resize(); addEventListener('resize',resize);
 const CW=4, piles=new Map();   // lives in memory: cleared only on refresh / close
-const SEL=['.name','.title','.nav a','.headline','.card','.stat','.note','.work','.poster','.btn','.doodle'];
+const SEL=['.name','.title','.nav a','.headline','.card','.stat','.note','.work','.poster','.btn','.doodle','.ribbon','.frame','.polaroid'];
 let targets=[];
 const scan=() => targets=SEL.flatMap(s => [...document.querySelectorAll(s)].map((el,i) => ({el,key:s+i,text:el.matches('.tx,.nav a')})));
 scan(); setInterval(scan,1000);
@@ -259,6 +290,14 @@ requestAnimationFrame(frame);
 </script>
 """
 
-st.html(CSS)
-st.html(PAGE)
-st.html(FX, unsafe_allow_javascript=True)
+# Everything runs inside one full-screen iframe, so Streamlit cannot strip the SVG or skip the script
+DOC = ('<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+       + CSS + '</head><body class="stApp"><div class="block-container">' + PAGE + '</div>' + FX + '</body></html>')
+
+st.html("<style>header,footer,[data-testid=stToolbar],[data-testid=stDecoration]{display:none!important}.stApp{background:#1A1A1A}"
+        "iframe{position:fixed!important;top:0;left:0;width:100vw!important;height:100dvh!important;border:0;z-index:999}</style>")
+if hasattr(st, "iframe"):
+    st.iframe(DOC, height=800)
+else:
+    import streamlit.components.v1 as components
+    components.html(DOC, height=800, scrolling=True)
